@@ -1,0 +1,22 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Your Posted Jobs</h2>
+<a href="{% url 'post_job' %}" class="btn btn-primary mb-3">Post New Job</a>
+<div class="row">
+    {% for job in jobs %}
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ job.title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ job.location }}</h6>
+                <p class="card-text">{{ job.description|truncatewords:30 }}</p>
+                <a href="{% url 'dashboard' %}" class="btn btn-info">View Applications</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>You have not posted any jobs yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

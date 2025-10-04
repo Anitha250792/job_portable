@@ -1,0 +1,10 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="text-center mt-5">
+    <h1>Welcome to JobPortal</h1>
+    <p class="lead">Find your dream job or hire top talent</p>
+    <a href="{% url 'register' %}" class="btn btn-primary btn-lg me-2">Register</a>
+    <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg">Login</a>
+</div>
+{% endblock %}

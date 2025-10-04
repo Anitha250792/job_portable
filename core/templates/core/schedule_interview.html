@@ -1,0 +1,13 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>Schedule Interview for {{ app.job.title }}</h2>
+<form method="post" class="mt-3">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="interview_date" class="form-label">Interview Date & Time</label>
+        <input type="datetime-local" name="interview_date" id="interview_date" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-success">Schedule</button>
+</form>
+{% endblock %}
